@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <!-- [PENANDA: Pengaturan dasar dokumen HTML, viewport responsif, dan judul halaman Lost & Found] -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost &amp; Found — FINDIT</title>
+    <meta name="description" content="Telusuri daftar barang hilang dan ditemukan di sekitar kampus." />
+    <meta property="og:title" content="Lost & Found — FINDIT" />
+    <meta property="og:description" content="Telusuri daftar barang hilang dan ditemukan di sekitar kampus." />
+    <meta property="og:type" content="website" />
+
+    <!-- [PENANDA: Memuat font Plus Jakarta Sans agar sesuai dengan tipografi Figma] -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- [PENANDA: Memuat Tailwind CSS v4 melalui CDN dan mengatur font default] -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+    </style>
+
+    <!-- [PENANDA: Memuat file JavaScript untuk merender daftar barang Ditemukan & Hilang] -->
+    <script src="script.js" defer></script>
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-white text-[#0F172A] font-sans antialiased">
+    <!-- [PENANDA: HEADER / NAVBAR — berisi logo FINDIT dan tombol navigasi Home & Lost & Found] -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- [PENANDA: Logo FINDIT menggunakan aset hasil export Figma] -->
+        <a
+          href="index.html"
+          class="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B94] rounded-lg py-1"
+        >
+          <img src="assets/FINDIT Logo.svg" alt="FINDIT" class="h-7 sm:h-8 w-auto" />
+        </a>
+
+        <!-- [PENANDA: Menu Navigasi Multi-Page (Lost & Found aktif di halaman ini, Home mengarah ke index.html)] -->
+        <nav class="flex items-center gap-1.5 sm:gap-2" aria-label="Navigasi utama">
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[#475569] hover:text-[#0F172A] hover:bg-slate-50 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B94]"
+          >
+            <img src="assets/home.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 grayscale opacity-75" />
+            <span>Home</span>
+          </a>
+
+          <a
+            href="lost-found.html"
+            aria-current="page"
+            class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E5B94] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B94]"
+          >
+            <img src="assets/catalog.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0" />
+            <span>Lost &amp; Found</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- [PENANDA: KONTEN UTAMA HALAMAN LISTING LOST & FOUND] -->
+    <main class="flex-1">
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 w-full">
+        <!-- [PENANDA: Baris Judul Halaman & Badge Jumlah Barang] -->
+        <div class="flex items-start sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">Lost &amp; Found</h1>
+            <p class="hidden sm:block text-sm text-[#64748B] mt-1">
+              Telusuri daftar barang hilang dan ditemukan di sekitar kampus.
+            </p>
+          </div>
+
+          <span
+            id="items-count-badge"
+            class="inline-flex items-center px-3 py-1 rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E5B94] text-xs font-bold shrink-0"
+          >
+            6 barang
+          </span>
+        </div>
+
+        <!-- [PENANDA: KOTAK BAR FILTER — berisi tampilan input pencarian, tab status (Semua/Hilang/Ditemukan), dan dropdown kategori] -->
+        <div class="mt-5 bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+            <!-- [PENANDA: Kolom input pencarian sesuai tampilan Figma] -->
+            <div class="flex-1 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg px-3 py-2">
+              <img src="assets/search.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 grayscale opacity-75" />
+              <input
+                type="text"
+                placeholder="Cari nama barang..."
+                aria-label="Cari nama barang"
+                class="w-full bg-transparent text-sm text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
+              />
+            </div>
+
+            <!-- [PENANDA: Tab Status Barang (Semua, Hilang, Ditemukan)] -->
+            <div
+              class="bg-[#F1F5F9] p-1 rounded-lg grid grid-cols-3 md:flex md:items-center gap-1 shrink-0"
+              role="tablist"
+              aria-label="Filter status barang"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-status-tab="Semua"
+                class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm bg-[#1E5B94] text-white font-semibold shadow-xs transition-colors cursor-pointer text-center"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-status-tab="Hilang"
+                class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm text-[#475569] hover:text-[#0F172A] hover:bg-slate-200/50 font-medium transition-colors cursor-pointer text-center"
+              >
+                Hilang
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-status-tab="Ditemukan"
+                class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm text-[#475569] hover:text-[#0F172A] hover:bg-slate-200/50 font-medium transition-colors cursor-pointer text-center"
+              >
+                Ditemukan
+              </button>
+            </div>
+
+            <!-- [PENANDA: Dropdown Kategori Barang] -->
+            <div class="relative md:w-52 shrink-0">
+              <img
+                src="assets/filter.svg"
+                alt=""
+                aria-hidden="true"
+                class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              />
+              <select
+                id="category-select"
+                aria-label="Filter kategori barang"
+                class="appearance-none w-full bg-white border border-slate-200 hover:border-slate-300 focus:border-[#1E5B94] focus:outline-none rounded-lg pl-9 pr-8 py-2 text-sm font-medium text-[#0F172A] cursor-pointer"
+              >
+                <option value="Semua Kategori">Semua Kategori</option>
+                <option value="Elektronik">Elektronik</option>
+                <option value="Kunci">Kunci</option>
+                <option value="Aksesoris">Aksesoris</option>
+                <option value="Tas & Dompet">Tas &amp; Dompet</option>
+                <option value="Lainnya">Lainnya</option>
+                <option value="Pakaian">Pakaian</option>
+              </select>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#475569"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="w-4 h-4 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- [PENANDA: DAFTAR KARTU BARANG DITEMUKAN & HILANG (diisi otomatis oleh script.js)] -->
+        <div id="listing-grid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+    </main>
+
+    <!-- [PENANDA: FOOTER — hak cipta FINDIT di bagian bawah halaman] -->
+    <footer class="bg-white border-t border-slate-200 py-5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-xs text-[#64748B]">&copy; 2026 FINDIT</p>
+      </div>
+    </footer>
+  </body>
+</html>
