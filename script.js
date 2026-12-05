@@ -3,6 +3,12 @@
 
   // =========================================================================
   // [PENANDA: DATA BARANG LOST & FOUND (6 barang Ditemukan & Hilang sesuai Figma)]
+  // Catatan: tiap barang sekarang punya data tambahan buat popup detail
+  //   fullLocation      -> lokasi lengkap, kalau kosong pakai shortLocation
+  //   fullDate          -> tanggal versi lengkap (tulis "November", bukan "Nov")
+  //   detailDescription -> deskripsi yang lebih panjang untuk di popup
+  //   whatsapp          -> nomor WA, awali 62 tanpa tanda + (contoh: 628123456789)
+  // TODO: nomor WA di bawah masih nomor contoh, jangan lupa diganti!
   // =========================================================================
   var LOST_FOUND_ITEMS = [
     {
@@ -11,8 +17,13 @@
       status: 'Ditemukan',
       category: 'Elektronik',
       shortLocation: 'Lab Komputer 1101',
+      fullLocation: 'Lab Komputer 1101, Gedung Baru Fasilkom',
       shortDate: '29 Nov 2026',
+      fullDate: '29 November 2026',
       description: 'Charger laptop USB-C 65W ditemukan di Lab Komputer 1101.',
+      detailDescription:
+        'Adaptor charger laptop warna hitam merek Lenovo 65W beserta kabel USB-C tertinggal di meja baris kedua setelah kelas siang.',
+      whatsapp: '08194269999',
       asset: 'assets/charger.svg',
       bgClass: 'bg-[#EBF3FB]',
     },
@@ -23,7 +34,11 @@
       category: 'Kunci',
       shortLocation: 'Parkiran Fasilkom UI',
       shortDate: '30 Nov 2026',
+      fullDate: '30 November 2026',
       description: 'Kunci motor Honda Beat hilang di sekitar parkiran Fasilkom UI.',
+      detailDescription:
+        'Kunci motor Honda Beat dengan gantungan kunci kecil hilang di sekitar parkiran Fasilkom UI. Terakhir terlihat saat parkir sebelum kelas pagi.',
+      whatsapp: '08194269999',
       asset: 'assets/key.svg',
       bgClass: 'bg-[#FCEEEF]',
     },
@@ -34,7 +49,11 @@
       category: 'Aksesoris',
       shortLocation: 'Gedung A Fasilkom',
       shortDate: '28 Nov 2026',
+      fullDate: '28 November 2026',
       description: 'Botol minum hitam berkapasitas 500ml ditemukan di Gedung A Fasilkom.',
+      detailDescription:
+        'Botol minum warna hitam berkapasitas 500ml ditemukan tertinggal di Gedung A Fasilkom setelah jam kuliah selesai.',
+      whatsapp: '6281234567890',
       asset: 'assets/bottle.svg',
       bgClass: 'bg-[#ECF7F0]',
     },
@@ -45,7 +64,11 @@
       category: 'Tas & Dompet',
       shortLocation: 'Perpustakaan Pusat UI',
       shortDate: '29 Nov 2026',
+      fullDate: '29 November 2026',
       description: 'Dompet kulit cokelat hilang di Perpustakaan Pusat UI.',
+      detailDescription:
+        'Dompet kulit warna cokelat berisi kartu identitas dan kartu mahasiswa hilang di Perpustakaan Pusat UI.',
+      whatsapp: '6281234567890',
       asset: 'assets/wallet.svg',
       bgClass: 'bg-[#FDF4E3]',
     },
@@ -56,7 +79,11 @@
       category: 'Lainnya',
       shortLocation: 'Halte Bikun Fakultas Ilmu Keperawatan',
       shortDate: '27 Nov 2026',
+      fullDate: '27 November 2026',
       description: 'Payung lipat biru navy ditemukan di Halte Bikun Fakultas Ilmu Keperawatan.',
+      detailDescription:
+        'Payung lipat warna biru navy ditemukan tertinggal di bangku Halte Bikun Fakultas Ilmu Keperawatan.',
+      whatsapp: '6281234567890',
       asset: 'assets/umbrella.svg',
       bgClass: 'bg-[#EEF4FC]',
     },
@@ -67,7 +94,11 @@
       category: 'Pakaian',
       shortLocation: 'Kantin Fasilkom UI',
       shortDate: '30 Nov 2026',
+      fullDate: '30 November 2026',
       description: 'Jaket hoodie abu-abu hilang di Kantin Fasilkom UI.',
+      detailDescription:
+        'Jaket hoodie warna abu-abu ukuran L hilang di Kantin Fasilkom UI saat jam makan siang.',
+      whatsapp: '6281234567890',
       asset: 'assets/hoodie.svg',
       bgClass: 'bg-[#F1F5F9]',
     },
@@ -187,6 +218,43 @@
     };
 
     // =========================================================================
+    // [PENANDA: IKON SVG — ditulis langsung di sini biar nggak perlu nambah file aset baru]
+    // =========================================================================
+    var ICONS = {
+      phone:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      info:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+      back:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="10"/><polyline points="12 8 8 12 12 16"/><line x1="16" y1="12" x2="8" y2="12"/></svg>',
+    };
+
+    function createInlineIcon(name, className) {
+      var wrap = createEl('span', className || 'w-4 h-4');
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.innerHTML = ICONS[name]; // aman, isinya cuma string SVG dari atas, bukan input user
+      return wrap;
+    }
+
+    // [PENANDA: Bikin link WhatsApp (wa.me) + pesan yang sudah terisi otomatis, beda untuk Hilang & Ditemukan]
+    function buildWhatsAppUrl(item) {
+      // buang semua karakter non-angka, jaga-jaga kalau nomornya ditulis pakai + atau spasi
+      var number = String(item.whatsapp || '').replace(/\D/g, '');
+      var place = item.fullLocation || item.shortLocation;
+      var date = item.fullDate || item.shortDate;
+      var message =
+        item.status === 'Ditemukan'
+          ? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua' + item.title +
+            '  ' + place + ' pada ' + date + '.\n\n' +
+            'Sepertinya itu barang saya yang hilang. Boleh saya tanya, apa barangnya masih ada dan bagaimana cara verifikasinya? Terima kasih banyak, kak.'
+          : 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua' + item.title +
+            '  Ut enim ad minim' + place + '  Ut enim ad minim ' + date + '.\n\n' +
+            ' Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+      // encodeURIComponent supaya spasi dan baris baru tidak merusak link
+      return 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+    }
+
+    // =========================================================================
     // [PENANDA: ITEM DETAILS — menampilkan detail barang yang dipilih]
     // =========================================================================
     function openItemDetails(item) {
@@ -194,27 +262,22 @@
       var previousFocus = document.activeElement;
       var modal = createEl(
         'dialog',
-        'm-auto w-11/12 max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl backdrop:bg-black/50'  
+        'm-auto w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-slate-200 p-5 sm:p-8 shadow-2xl backdrop:bg-slate-900/40'
       );
-
-      modal.setAttribute('aria-label', 'Detail Barang');
+      modal.setAttribute('aria-labelledby', 'item-detail-title');
 
       // =========================================================================
       // [PENANDA: HEADER MODAL & TOMBOL TUTUP (X)]
       // =========================================================================
-      var header = createEl(
-        'div',
-        'flex items-center justify-between mb-4'
-      );
+      var header = createEl('div', 'flex items-center justify-between mb-5');
 
-      header.appendChild(
-        createEl('h2', 'text-xl font-bold', 'Detail Barang')
-      );
+      var heading = createEl('h2', 'text-xl sm:text-[22px] font-extrabold text-[#0F172A]', 'Detail Barang');
+      heading.id = 'item-detail-title';
+      header.appendChild(heading);
 
-      // Tombol X untuk menutup modal
       var closeButton = createEl(
         'button',
-        'p-3 rounded-lg hover:bg-slate-100 cursor-pointer'
+        'inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#EAF1F8] hover:bg-[#DCE8F4] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B94]'
       );
       closeButton.type = 'button';
       closeButton.setAttribute('aria-label', 'Tutup detail barang');
@@ -227,119 +290,110 @@
       modal.appendChild(header);
 
       // =========================================================================
-      // [PENANDA: KONSTRUKSI INFORMASI BARANG — ilustrasi, status, kategori, nama, lokasi & tanggal]
+      // [PENANDA: BAGIAN ATAS — gambar, badge, nama barang, lokasi & tanggal]
       // =========================================================================
       var thumb = createEl(
         'div',
-        'w-full h-44 rounded-lg ' + item.bgClass + ' flex items-center justify-center'
+        'w-full h-44 sm:h-52 rounded-xl ' + item.bgClass + ' flex items-center justify-center'
       );
-
-      thumb.appendChild(
-        createImg(item.asset, 'w-32 h-28 object-contain', item.title)
-      );
+      thumb.appendChild(createImg(item.asset, 'w-36 h-32 object-contain', item.title));
       modal.appendChild(thumb);
 
-      // Status dan kategori barang
-      var badges = createEl(
-        'div',
-        'mt-3.5 flex flex-wrap items-center gap-2'
-      );
+      var badges = createEl('div', 'mt-4 flex flex-wrap items-center gap-2');
       badges.appendChild(createStatusBadge(item.status));
       badges.appendChild(createCategoryBadge(item.category));
-      
       modal.appendChild(badges);
 
-      // Nama dan deskripsi barang
       modal.appendChild(
-        createEl('h3', 'mt-3 text-xl font-bold', item.title)
+        createEl('h3', 'mt-4 text-2xl sm:text-[26px] font-extrabold text-[#0F172A] leading-tight', item.title)
       );
 
-      modal.appendChild(
-        createEl(
-          'p',
-          'mt-2 text-sm text-[#475569] leading-relaxed',
-          item.description || 'Deskripsi barang belum tersedia.'
-        )
-      );
-
-      // Lokasi
-      var location = createEl(
+      var meta = createEl(
         'div',
-        'mt-4 flex items-center gap-2 text-sm text-[#64748B]'
+        'mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-semibold text-[#475569]'
       );
 
-      location.appendChild(
-        createImg('assets/location.svg', 'w-4 h-4')
-      );
+      var locWrap = createEl('span', 'inline-flex items-center gap-2');
+      locWrap.appendChild(createImg('assets/location.svg', 'w-4 h-4 shrink-0'));
+      locWrap.appendChild(createEl('span', '', item.fullLocation || item.shortLocation));
+      meta.appendChild(locWrap);
 
-      location.appendChild(
-        createEl('span', '', item.shortLocation)
-      );
+      var dateWrap = createEl('span', 'inline-flex items-center gap-2');
+      dateWrap.appendChild(createImg('assets/calender.svg', 'w-4 h-4 shrink-0'));
+      dateWrap.appendChild(createEl('span', '', item.fullDate || item.shortDate));
+      meta.appendChild(dateWrap);
 
-      modal.appendChild(location);
-
-      // Tanggal
-      var date = createEl(
-        'div',
-        'mt-1 flex items-center gap-2 text-sm text-[#64748B]'
-      );
-      
-      date.appendChild(
-        createImg('assets/calender.svg', 'w-4 h-4')
-      );
-
-      date.appendChild(
-        createEl('span', '', item.shortDate)
-      );
-      
-      modal.appendChild(date);
-
-      // INFORMASI TINDAK LANJUT (keterangan data simulasi)
-      var followUp = createEl(
-        'div',
-        'mt-5 p-4 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE]'
-      );
-
-      followUp.appendChild(
-        createEl(
-          'h4',
-          'font-semibold text-sm text-[#1E5B94]',
-          'Informasi Tindak Lanjut'
-        )
-      );
-
-      followUp.appendChild(
-        createEl(
-          'p',
-          'mt-2 text-sm text-[#475569]',
-          'Informasi tindak lanjut belum tersedia pada versi demo.'
-        )
-      );
-      
-
-      followUp.appendChild(
-        createEl(
-          'p',
-          'mt-2 text-xs text-[#64748B]',
-          'Informasi barang berikut merupakan data simulasi.'
-        )
-      );
+      modal.appendChild(meta);
 
       // =========================================================================
-      // [PENANDA: TOMBOL KEMBALI KE DAFTAR]
+      // [PENANDA: DESKRIPSI — kalau detailDescription kosong, pakai deskripsi singkat]
       // =========================================================================
-      var backButton = createEl(
-        'button',
-        'mt-5 w-full px-6 py-3 rounded-lg bg-[#1E5B94] text-white text-base font-semibold hover:bg-[#164775] cursor-pointer',
-        'Kembali ke Daftar'
+      var descWrap = createEl('div', 'mt-5');
+      descWrap.appendChild(createEl('h4', 'text-[13px] font-bold text-[#0F172A]', 'Deskripsi'));
+      descWrap.appendChild(
+        createEl(
+          'p',
+          'mt-1 text-sm text-[#475569] leading-relaxed',
+          item.detailDescription || item.description || 'Deskripsi barang belum tersedia.'
+        )
+      );
+      modal.appendChild(descWrap);
+
+      // =========================================================================
+      // [PENANDA: KOTAK INFORMASI TINDAK LANJUT — isinya dibedakan: barang Ditemukan vs Hilang]
+      // =========================================================================
+      var followUp = createEl('div', 'mt-5 p-4 rounded-xl bg-[#EAF3FB] border border-[#C9DDF0]');
+
+      var followTitle = createEl('div', 'flex items-center gap-2');
+      followTitle.appendChild(createInlineIcon('info', 'w-4 h-4 shrink-0 text-[#1E5B94]'));
+      followTitle.appendChild(createEl('h4', 'text-sm font-bold text-[#0F172A]', 'Informasi Tindak Lanjut'));
+      followUp.appendChild(followTitle);
+
+      followUp.appendChild(
+        createEl(
+          'p',
+          'mt-1.5 text-[13px] text-[#475569] leading-relaxed',
+          item.status === 'Ditemukan'
+            ? 'Barang sementara diamankan di pos keamanan gedung terkait. Silakan datang langsung pada jam operasional untuk verifikasi kepemilikan.'
+            : 'Jika Anda melihat atau menemukan barang ini, silakan hubungi pemilik melalui WhatsApp dan sebutkan lokasi serta waktu penemuannya.'
+        )
+      );
+      modal.appendChild(followUp);
+
+      // =========================================================================
+      // [PENANDA: DUA TOMBOL DI BAWAH — Hubungi via WhatsApp (kiri) & Kembali ke Daftar (kanan)]
+      // =========================================================================
+      // dua tombol pakai style yang sama biar konsisten, jadi disimpan di satu variabel
+      var buttonClass =
+        'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E5B94] hover:bg-[#164775] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E5B94]';
+
+      var actions = createEl(
+        'div',
+        'mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'
       );
 
+      // pakai <a>, bukan <button>, karena tombol ini sebenarnya pindah ke link WhatsApp
+      var waButton = createEl('a', buttonClass);
+      waButton.href = buildWhatsAppUrl(item);
+      waButton.target = '_blank'; // buka di tab baru supaya halaman FINDIT tetap terbuka
+      waButton.rel = 'noopener noreferrer';
+      waButton.setAttribute('aria-label', 'Hubungi via WhatsApp (membuka tab baru)');
+      waButton.appendChild(createInlineIcon('phone', 'w-4 h-4 shrink-0'));
+      waButton.appendChild(createEl('span', '', 'Hubungi via WhatsApp'));
+
+      var backButton = createEl('button', buttonClass);
+      backButton.type = 'button';
+      backButton.appendChild(createInlineIcon('back', 'w-4 h-4 shrink-0'));
+      backButton.appendChild(createEl('span', '', 'Kembali ke Daftar'));
       backButton.addEventListener('click', function () {
         modal.close();
       });
 
-      modal.appendChild(followUp);
-      modal.appendChild(backButton);
+      // di HP tombolnya tersusun atas-bawah (flex-col), di layar lebar kiri-kanan
+      actions.appendChild(waButton);
+      actions.appendChild(backButton);
+      modal.appendChild(actions);
+
       document.body.appendChild(modal);
 
       // =========================================================================
